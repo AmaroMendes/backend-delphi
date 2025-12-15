@@ -40,12 +40,12 @@ type
     procedure SetPaginacao(const AQuery: TFDQuery; const AQueryParams: TDictionary<string, string>);
     procedure SetFiltro(const AQuery: TArray<TFDQuery>; const AQueryParams: TDictionary<string, string>);
   public
-    function GetRecordCount: Int64;
-    function ListAll(const AQueryParams: TDictionary<string, string>): TDataSet;
-    function GetById(const AId: Int64): TDataSet;
-    function Append(const AValue: TJSONObject): Boolean;
-    function Update(const AValue: TJSONObject): Boolean;
-    function Delete: Boolean;
+    function GetRecordCount: Int64; virtual;
+    function ListAll(const AQueryParams: TDictionary<string, string>): TDataSet; virtual;
+    function GetById(const AId: Int64): TDataSet; virtual;
+    function Append(const AValue: TJSONObject): Boolean; virtual;
+    function Update(const AValue: TJSONObject): Boolean; virtual;
+    function Delete: Boolean; virtual;
   end;
 
 var
